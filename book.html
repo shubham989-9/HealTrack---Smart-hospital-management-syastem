@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section class="appointment-section">
+
+    <div class="appointment-container">
+
+        <div class="appointment-left">
+            <div class="appointment-logo">
+    <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Hospital Logo">
+</div>
+            <h2>Book an Appointment</h2>
+            <p>
+                Schedule your visit with our experienced doctors.
+                Get quality treatment and quick service at Sparsh Multispeciality Hospital.
+            </p>
+        </div>
+
+        <div class="appointment-right">
+            <form method="POST" class="appointment-form">
+
+                <input type="text" name="patient_name" placeholder="Full Name" required>
+
+                <input type="text" name="phone" placeholder="Phone Number" required>
+
+                <select name="doctor" required>
+                    <option value="">Select Doctor</option>
+                    <option>Dr. Subhash S. Chavan</option>
+                    <option>Dr. Harshad Adhav</option>
+                        <option>Dr. Amit Naikwade</option>
+                        <option>Dr. Bhushan Deshmukh</option>
+                        <option>Dr. Nilesh Kadam</option>
+                        <option>Dr. Rajesh Mali</option>
+                        <option>Dr. Reshma Wagh</option>
+                </select>
+
+                <input type="date" name="date" required>
+
+                <select name="time" required>
+                    <option value="">Select Time</option>
+                    <option>10:00 AM</option>
+                    <option>11:00 AM</option>
+                    <option>12:00 PM</option>
+                    <option>4:00 PM</option>
+                    <option>5:00 PM</option>
+                    <option>6:00 PM</option>
+                </select>
+
+                <button type="submit">Confirm Appointment</button>
+
+            </form>
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

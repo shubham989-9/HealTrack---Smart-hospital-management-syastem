@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section class="admin-dashboard">
+
+    <div class="dashboard-header">
+        <h2>👑 Admin Dashboard</h2>
+        <p>Manage Hospital System</p>
+    </div>
+
+    <!-- ===== Stats ===== -->
+    <div class="stats-grid">
+        <div class="stat-card">
+            <h3>{{ total_users }}</h3>
+            <p>Total Users</p>
+        </div>
+
+        <div class="stat-card blue">
+            <h3>{{ total_doctors }}</h3>
+            <p>Doctors</p>
+        </div>
+
+        <div class="stat-card green">
+            <h3>{{ total_patients }}</h3>
+            <p>Patients</p>
+        </div>
+
+        <div class="stat-card red">
+            <h3>{{ total_appointments }}</h3>
+            <p>Appointments</p>
+        </div>
+    </div>
+
+    <!-- ===== Users Table ===== -->
+    <div class="dashboard-table">
+        <h3>All Users</h3>
+        <table>
+            <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Role</th>
+                <th>Action</th>
+            </tr>
+
+            {% for user in users %}
+            <tr>
+                <td>{{ user.name }}</td>
+                <td>{{ user.email }}</td>
+                <td>{{ user.role }}</td>
+                <td>
+                    <a href="{{ url_for('main.delete_user', user_id=user.id) }}" class="btn-delete">
+                        Delete
+                    </a>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+
+    <!-- ===== Appointments Table ===== -->
+    <div class="dashboard-table">
+        <h3>All Appointments</h3>
+        <table>
+            <tr>
+                <th>Doctor</th>
+                <th>Date</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+
+            {% for a in appointments %}
+            <tr>
+                <td>{{ a.doctor_name }}</td>
+                <td>{{ a.date }}</td>
+                <td>{{ a.status }}</td>
+                <td>
+                    <a href="{{ url_for('main.delete_appointment', appointment_id=a.id) }}" class="btn-delete">
+                        Delete
+                    </a>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+
+</section>
+
+{% endblock %}

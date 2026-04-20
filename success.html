@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section class="success-section">
+    <div class="success-card">
+
+        <div class="success-icon">
+            ✔
+        </div>
+
+        <h2>Appointment Confirmed!</h2>
+
+        <p>
+            Your appointment has been successfully booked.
+            Our team will contact you shortly.
+        </p>
+
+        <div class="success-buttons">
+
+            <a href="{{ url_for('main.home') }}" class="btn-home">
+                Back to Home
+            </a>
+
+            <a href="{{ url_for('main.patient_dashboard') }}" class="btn-dashboard">
+                View My Appointments
+            </a>
+
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section class="doctor-dashboard">
+
+    <div class="dashboard-header">
+        <h2>👨‍⚕ Doctor Dashboard</h2>
+        <p>Manage appointments & prescriptions</p>
+    </div>
+
+    <!-- ===== Stats Cards ===== -->
+    <div class="stats-grid">
+        <div class="stat-card">
+            <h3>{{ total_patients }}</h3>
+            <p>Total Patients</p>
+        </div>
+
+        <div class="stat-card blue">
+            <h3>{{ appointments|length }}</h3>
+            <p>Total Appointments</p>
+        </div>
+
+        <div class="stat-card green">
+            <h3>{{ todays_appointments }}</h3>
+            <p>Today's Appointments</p>
+        </div>
+    </div>
+
+    <!-- ===== Search Filter ===== -->
+    <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Search by doctor name or date...">
+    </div>
+
+    <!-- ===== Appointment Cards ===== -->
+    <div class="appointments-container" id="appointmentsList">
+
+        {% for appointment in appointments %}
+        <div class="appointment-card">
+
+            <div class="appointment-info">
+                <h4>{{ appointment.doctor_name }}</h4>
+                <p><strong>Date:</strong> {{ appointment.date }}</p>
+                <p>
+                    <strong>Status:</strong>
+                    <span class="status {{ appointment.status|lower }}">
+                        {{ appointment.status }}
+                    </span>
+                </p>
+            </div>
+
+            <div class="appointment-action">
+                <form method="POST">
+                    <input type="hidden" name="appointment_id" value="{{ appointment.id }}">
+
+                    <select name="status" required>
+                        <option value="Pending">Pending</option>
+                        <option value="Approved">Approved</option>
+                        <option value="Completed">Completed</option>
+                    </select>
+
+                    <textarea name="diagnosis" placeholder="Diagnosis" required></textarea>
+                    <textarea name="medicines" placeholder="Medicines" required></textarea>
+
+                    <button type="submit">Save Prescription</button>
+                </form>
+            </div>
+
+        </div>
+        {% else %}
+        <p class="no-data">No appointments available.</p>
+        {% endfor %}
+
+    </div>
+
+</section>
+
+<!-- ===== Search Script ===== -->
+<script>
+document.getElementById("searchInput").addEventListener("keyup", function() {
+    let value = this.value.toLowerCase();
+    let cards = document.querySelectorAll(".appointment-card");
+
+    cards.forEach(card => {
+        let text = card.innerText.toLowerCase();
+        card.style.display = text.includes(value) ? "flex" : "none";
+    });
+});
+</script>
+
+{% endblock %}

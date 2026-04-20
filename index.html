@@ -1,0 +1,242 @@
+{% extends "base.html" %}
+{% block content %}
+
+<!-- HERO SECTION -->
+<section class="hero">
+    <div class="hero-content">
+
+        <div class="hero-title">
+            <img src="{{ url_for('static', filename='images/logo.png') }}" class="hero-small-logo">
+            
+        </div>
+
+        <h1 class="hospital-name">
+            Sparsh Multispeciality Hospital
+        </h1>
+
+        <p>
+            Providing trusted healthcare services with advanced medical facilities,
+            expert doctors and 24×7 emergency support in Sawargaon, Yeola.
+        </p>
+
+        <a href="{{ url_for('main.book') }}" class="btn-primary">
+            Book Appointment
+        </a>
+
+    </div>
+</section>
+<!-- SPECIALITIES SECTION -->
+
+<section class="specialities-section">
+    <div class="container">
+        <h2 class="section-title">Our Specialities</h2>
+
+        <div class="specialities-grid">
+
+            <div class="speciality-card">
+                <div class="icon">❤️</div>
+                <h3>Cardiac Care</h3>
+                <p>Advanced heart care with experienced cardiologists and modern equipment.</p>
+            </div>
+
+            <div class="speciality-card">
+                <div class="icon">🦴</div>
+                <h3>Orthopaedics</h3>
+                <p>Comprehensive bone and joint treatments with expert surgeons.</p>
+            </div>
+
+            <div class="speciality-card">
+                <div class="icon">🧠</div>
+                <h3>Neurology</h3>
+                <p>Specialized treatment for brain and nervous system disorders.</p>
+            </div>
+
+            <div class="speciality-card">
+                <div class="icon">🩺</div>
+                <h3>General Medicine</h3>
+                <p>Complete healthcare services for all age groups.</p>
+            </div>
+
+            <div class="speciality-card">
+                <div class="icon">🏥</div>
+                <h3>ICU & Critical Care</h3>
+                <p>24×7 emergency and critical care support.</p>
+            </div>
+
+            <div class="speciality-card">
+                <div class="icon">🔬</div>
+                <h3>Diagnostic Services</h3>
+                <p>Digital X-Ray and advanced lab facilities available.</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!--docorts section-->
+<section class="doctors-section">
+    <div class="container">
+        <h2 class="section-title">Meet Our Expert Doctors</h2>
+
+        <div class="doctors-grid">
+
+            <div class="doctor-card">
+                <div class="doctor-img">
+                    <img src="/static/images/doctor1.jpg" alt="Doctor">
+                </div>
+                <div class="doctor-info">
+                    <h3>Dr. Subhash S. Chavan</h3>
+                    <span>General Medicine</span>
+                    <p>15+ Years Experience</p>
+                    <a href="#" class="doctor-btn">Book Appointment</a>
+                </div>
+            </div>
+
+            <div class="doctor-card">
+                <div class="doctor-img">
+                    <img src="/static/images/doctor2.jpg" alt="Doctor">
+                </div>
+                <div class="doctor-info">
+                    <h3>Dr. Amit Naikwade</h3>
+                    <span>Orthopaedics</span>
+                    <p>12+ Years Experience</p>
+                    <a href="#" class="doctor-btn">Book Appointment</a>
+                </div>
+            </div>
+
+            <div class="doctor-card">
+                <div class="doctor-img">
+                    <img src="/static/images/doctor3.jpg" alt="Doctor">
+                </div>
+                <div class="doctor-info">
+                    <h3>Dr. Nilesh Kadam</h3>
+                    <span>General Surgery</span>
+                    <p>10+ Years Experience</p>
+                    <a href="#" class="doctor-btn">Book Appointment</a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!--why-section-->
+
+<section class="why-section">
+    <div class="container">
+        <h2 class="section-title">Why Choose Sparsh Hospital?</h2>
+
+        <div class="why-grid">
+
+            <div class="why-card">
+                <div class="why-icon">⏰</div>
+                <h3>24×7 Emergency</h3>
+                <p>Round-the-clock emergency support with quick response team.</p>
+            </div>
+
+            <div class="why-card">
+                <div class="why-icon">👨‍⚕️</div>
+                <h3>Experienced Doctors</h3>
+                <p>Highly qualified and experienced medical professionals.</p>
+            </div>
+
+            <div class="why-card">
+                <div class="why-icon">🏥</div>
+                <h3>Modern Equipment</h3>
+                <p>Advanced medical technology and digital diagnostic services.</p>
+            </div>
+
+            <div class="why-card">
+                <div class="why-icon">💊</div>
+                <h3>Comprehensive Care</h3>
+                <p>Complete treatment facilities under one roof.</p>
+            </div>
+
+            <div class="why-card">
+                <div class="why-icon">🧪</div>
+                <h3>Digital X-Ray & Lab</h3>
+                <p>Accurate and fast diagnostic services available.</p>
+            </div>
+
+            <div class="why-card">
+                <div class="why-icon">💰</div>
+                <h3>Affordable Treatment</h3>
+                <p>Quality healthcare at reasonable and transparent pricing.</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+    <!--testimonial-section-->
+
+<section class="testimonial-section">
+    <div class="container">
+        <h2 class="section-title">What Our Patients Say</h2>
+
+        <div class="testimonial-grid">
+
+            <div class="testimonial-card">
+                <p>"Excellent treatment and caring staff. The doctors explained everything clearly and provided the best care."</p>
+                <h4>- Rahul Patil</h4>
+                <span>Yeola, Nashik</span>
+            </div>
+
+            <div class="testimonial-card">
+                <p>"24×7 emergency service is truly reliable. I am thankful to Sparsh Hospital team for quick support."</p>
+                <h4>- Sneha Shinde</h4>
+                <span>Sawargaon</span>
+            </div>
+
+            <div class="testimonial-card">
+                <p>"Modern facilities and experienced doctors. Highly recommended hospital in the area."</p>
+                <h4>- Mahesh Jadhav</h4>
+                <span>Yeola</span>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- footer -->
+
+<footer class="footer">
+    <div class="container">
+        <div class="footer-grid">
+
+            <!-- About -->
+            <div class="footer-col">
+                <h3>Sparsh Multispeciality Hospital</h3>
+                <p>
+                    Providing advanced healthcare services with experienced doctors
+                    and modern medical facilities in Sawargaon, Yeola.
+                </p>
+            </div>
+
+            <!-- Departments -->
+            <div class="footer-col">
+                <h4>Departments</h4>
+                <ul>
+                    <li>General Medicine</li>
+                    <li>Orthopaedics</li>
+                    <li>General Surgery</li>
+                    <li>Pathology Lab</li>
+                    <li>ICU & Emergency</li>
+                </ul>
+            </div>
+
+            <!-- Contact -->
+            <div class="footer-col">
+                <h4>Contact Info</h4>
+                <p><strong>Address:</strong> Sawargaon, Tal – Yeola, Dist – Nashik</p>
+                <p><strong>Phone:</strong> 9970890204</p>
+                <p><strong>Email:</strong> sparshhospital407@gmail.com</p>
+                <p><strong>Emergency:</strong> 24×7 Available</p>
+            </div>
+
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 Sparsh Multispeciality Hospital. All rights reserved.</p>
+        </div> 
+
+{% endblock %}

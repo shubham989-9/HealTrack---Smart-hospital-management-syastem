@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section class="dashboard-section">
+
+    <div class="dashboard-header">
+        <h2>Welcome, {{ current_user.name }}</h2>
+        <p>Your Health Dashboard</p>
+    </div>
+
+    <!-- ===== Stats Cards ===== -->
+    <div class="dashboard-stats">
+
+        <div class="stat-card">
+            <h3>{{ appointments|length }}</h3>
+            <p>Total Appointments</p>
+        </div>
+
+        <div class="stat-card pending">
+            <h3>
+                {{ appointments|selectattr("status","equalto","Pending")|list|length }}
+            </h3>
+            <p>Pending</p>
+        </div>
+
+        <div class="stat-card approved">
+            <h3>
+                {{ appointments|selectattr("status","equalto","Approved")|list|length }}
+            </h3>
+            <p>Approved</p>
+        </div>
+
+    </div>
+
+    <!-- ===== Appointment Table ===== -->
+    <div class="dashboard-table">
+        <h3>My Appointments</h3>
+
+        <table>
+            <tr>
+                <th>Doctor</th>
+                <th>Date</th>
+                <th>Status</th>
+            </tr>
+
+            {% for appt in appointments %}
+            <tr>
+                <td>{{ appt.doctor_name }}</td>
+                <td>{{ appt.date }}</td>
+                <td>
+                    <span class="status {{ appt.status|lower }}">
+                        {{ appt.status }}
+                    </span>
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="3">No appointments found.</td>
+            </tr>
+            {% endfor %}
+
+        </table>
+    </div>
+
+    <!-- ===== Prescription Section ===== -->
+    <div class="dashboard-table">
+        <h3>My Prescriptions</h3>
+
+        <table>
+            <tr>
+                <th>Diagnosis</th>
+                <th>Medicines</th>
+                <th>Date Issued</th>
+            </tr>
+
+            {% for p in prescriptions %}
+            <tr>
+                <td>{{ p.diagnosis }}</td>
+                <td>{{ p.medicines }}</td>
+                <td>
+                    {% if p.created_at %}
+                        {{ p.created_at.strftime("%d %b %Y - %I:%M %p") }}
+                    {% else %}
+                        N/A
+                    {% endif %}
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="3">No prescriptions available.</td>
+            </tr>
+            {% endfor %}
+
+        </table>
+    </div>
+
+</section>
+
+{% endblock %}
