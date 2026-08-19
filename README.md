@@ -23,20 +23,6 @@ HealTrack implements **Role-Based Access Control (RBAC)** across 4 core portals:
 | 💳 **Billing & Pharmacy** | Invoice generation, medicine dispensing, insurance claims | Automated tax/discount calculation, inventory alerts |
 
 ---
-+-------------------+       +-----------------------+       +-------------------+
-|     Patients      | 1---* |     Appointments      | *---1 |      Doctors      |
-+-------------------+       +-----------------------+       +-------------------+
-          | 1                           |                             |
-          |                             |                             |
-          | 1                           |                             |
-+-------------------+                   |                             |
-|  Medical Records  | 1-----------------+-----------------------------+
-+-------------------+
-          | 1
-          |
-+-------------------+       +-----------------------+       +-------------------+
-|     Invoices      | 1---* |     Invoice Items     | *---1 | Pharmacy Stock/Bed|
-+-------------------+       +-----------------------+       +-------------------+
 
 ## 🚀 Key Features
 
@@ -49,36 +35,6 @@ HealTrack implements **Role-Based Access Control (RBAC)** across 4 core portals:
 * 🔒 **Healthcare Security & Privacy:** Data encryption, secure session tokens, sanitized input queries against SQLi/XSS, and audit trails.
 
 ---
-HealTrack---Smart-hospital-management-syastem/
-├── app/
-│   ├── __init__.py             # App factory & blueprint registration
-│   ├── models/                 # SQLAlchemy database models
-│   │   ├── user.py             # Doctor, Admin, Staff, Patient models
-│   │   ├── appointment.py      # Booking & schedule schema
-│   │   ├── emr.py              # Medical records & prescriptions
-│   │   ├── bed.py              # Ward, ICU & bed allocation
-│   │   └── billing.py          # Invoices, items, and payments
-│   ├── routes/                 # Blueprint controller endpoints
-│   │   ├── auth_routes.py      # Login, registration, password reset
-│   │   ├── admin_routes.py     # System oversight & staff management
-│   │   ├── doctor_routes.py    # OPD queues, clinical notes & EMR
-│   │   ├── patient_routes.py   # Appointments & medical history
-│   │   └── billing_routes.py   # Invoice generation & stock dispatch
-│   ├── static/                 # CSS, JS, vendor libraries, brand assets
-│   │   ├── css/
-│   │   ├── js/
-│   │   └── img/
-│   └── templates/              # Jinja2 HTML templates
-│       ├── layouts/            # Master base templates & navigation bars
-│       ├── admin/              # Admin control panel views
-│       ├── doctor/             # Consultation & prescription views
-│       └── billing/            # Invoices & POS views
-├── migrations/                 # Alembic database migration versions
-├── data/                       # Seed data, sample records & uploads
-├── config.py                   # Environment & app configurations
-├── requirements.txt            # Python dependencies
-├── run.py                      # Application entry point
-└── README.md                   # Project documentation
 
 ## 🏗️ Technical Architecture
 
@@ -97,4 +53,3 @@ graph TD
     
     WebServer --> PDF[Report & Invoice PDF Generator]
     WebServer --> UI[Jinja2 / Responsive Frontend]
-
